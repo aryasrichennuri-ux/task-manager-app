@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div>
+        <p class="eyebrow">STAY ORGANIZED</p>
+        <h1>Task Manager</h1>
+        <p class="subtitle">Plan your work. Get things done.</p>
+      </div>
+      <div class="count-card"><strong id="totalCount">0</strong><span>Total tasks</span></div>
+    </header>
+
+    <section class="panel">
+      <h2 id="formTitle">Add a task</h2>
+      <form id="taskForm">
+        <label for="taskInput">Task name</label>
+        <input id="taskInput" type="text" placeholder="What do you need to do?" maxlength="100" required>
+        <div class="form-row">
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <button type="submit" id="saveButton">Add Task</button>
+        </div>
+        <button type="button" id="cancelEdit" class="cancel hidden">Cancel edit</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <div class="list-heading">
+        <h2>My Tasks</h2>
+        <span id="remainingCount">0 remaining</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="active">Active</button>
+        <button class="filter" data-filter="completed">Completed</button>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyMessage" class="empty">No tasks yet. Add your first task above!</p>
+    </section>
+    <footer>Tasks are saved automatically on this device.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
